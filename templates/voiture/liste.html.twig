@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos véhicules en vente{% endblock %}
+
+{% block body %}
+    <div class="container my-5">
+        <h1 class="text-center mb-5">Showroom - Nos Véhicules</h1>
+
+        <div class="mb-4">
+            <a href="{{ path('app_voiture_ajouter') }}" class="btn btn-success">
+                ➕ Ajouter une voiture
+            </a>
+        </div>
+
+        <div class="row">
+            {% for voiture in voitures %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="{{ voiture.urlImage }}"
+                             class="card-img-top"
+                             alt="{{ voiture.marque.nom }} {{ voiture.modele }}"
+                             style="height: 250px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ voiture.marque.nom }} {{ voiture.modele }}</h5>
+                            <p class="card-text">
+                                <strong>📏 Kilométrage :</strong> {{ voiture.kilometrage|number_format(0, ',', ' ') }} km<br>
+                                <strong>💰 Prix :</strong> {{ voiture.prix|number_format(2, ',', ' ') }} €
+                            </p>
+                            <div class="mt-auto">
+                                <a href="{{ path('app_voiture_detail', {id: voiture.id}) }}"
+                                   class="btn btn-primary w-100">
+                                    Voir les détails
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="col-12">
+                    <div class="alert alert-info text-center">
+                        Aucune voiture disponible pour le moment.
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
